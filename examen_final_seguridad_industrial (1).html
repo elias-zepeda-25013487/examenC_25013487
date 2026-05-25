@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>examenC_25013487 - Prevención Industrial</title>
+  
+  <!-- Tailwind CSS para el diseño responsivo avanzado y premium -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            industrial: {
+              warning: '#f59e0b', /* Ámbar de advertencia */
+              hazard: '#ef4444',  /* Rojo de peligro */
+              safe: '#10b981',    /* Verde de seguridad */
+              darkbg: '#111827',  /* Fondo oscuro */
+              lightbg: '#f3f4f6'  /* Fondo claro */
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts para una tipografía limpia y profesional -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  
+  <style>
+    body {
+      font-family: 'Outfit', sans-serif;
+    }
+    .mono-font {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    /* Estilo para las franjas de advertencia industrial */
+    .industrial-stripes {
+      background: repeating-linear-gradient(
+        45deg,
+        #f59e0b,
+        #f59e0b 10px,
+        #000000 10px,
+        #000000 20px
+      );
+    }
+    .industrial-stripes-soft {
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(245, 158, 11, 0.15),
+        rgba(245, 158, 11, 0.15) 10px,
+        transparent 10px,
+        transparent 20px
+      );
+    }
+  </style>
+
+  <!-- PWA: Manifest Inline (Base64 codificado para máxima portabilidad en un solo archivo) -->
+  <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22examenC_25013487%20Seguridad%20Industrial%22%2C%22short_name%22%3A%22examenC_25013487%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23111827%22%2C%22theme_color%22%3A%22%23f59e0b%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22image_261e82.png%22%2C%22sizes%22%3A%22256x256%22%2C%22type%22%3A%22image%2Fpng%22%7D%5D%7D">
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+  <!-- ==================== HEADER / NAVEGACIÓN ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-gray-900/95 backdrop-blur border-b border-gray-200 dark:border-gray-800 shadow-sm transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      
+      <!-- Identificador de Examen del Alumno con el logotipo adjunto -->
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-lg overflow-hidden border border-amber-500 shadow-md flex items-center justify-center bg-gray-100 dark:bg-gray-800 shrink-0">
+          <img src="image_261e82.png" alt="Logotipo Oficial Galileo" class="w-full h-full object-cover">
+        </div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight text-gray-900 dark:text-white leading-none">examenC_25013487</h1>
+          <p class="text-[10px] font-semibold text-amber-500 tracking-widest uppercase mt-0.5">Seguridad Industrial PWA</p>
+        </div>
+      </div>
+
+      <!-- Controles Superiores: Modo Claro/Oscuro & Autoría -->
+      <div class="flex items-center space-x-4">
+        <div class="hidden md:flex flex-col items-end text-right">
+          <span class="text-xs text-gray-500 dark:text-gray-400">Autor de Desarrollo</span>
+          <span class="text-sm font-bold text-amber-500 font-mono">ESTEBAN</span>
+        </div>
+        
+        <!-- Botón de Alternancia de Tema (Sol / Luna) -->
+        <button id="themeToggleBtn" class="p-2.5 rounded-xl bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-200 border border-transparent dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-amber-500" aria-label="Cambiar Tema">
+          <!-- Icono de Sol (Modo Claro) -->
+          <svg id="themeSunIcon" class="w-5 h-5 text-amber-500 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M14 12a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <!-- Icono de Luna (Modo Oscuro) -->
+          <svg id="themeMoonIcon" class="w-5 h-5 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <!-- Indicador de Estado PWA -->
+        <div id="pwaBadge" class="hidden sm:flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse mr-1.5"></span>
+          PWA Activa
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== BANNER DE ADVERTENCIA INDUSTRIAL ==================== -->
+  <div class="h-3 industrial-stripes"></div>
+
+  <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    
+    <!-- GRID GENERAL DE SECCIONES -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- COLUMNA IZQUIERDA: BIENVENIDA Y TIENDA (7 Columnas en escritorio) -->
+      <div class="lg:col-span-7 space-y-8">
+        
+        <!-- ==================== SECCIÓN 1: BIENVENIDA (Speech API) ==================== -->
+        <section class="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 transition-colors duration-300 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 industrial-stripes-soft rounded-bl-full opacity-30 pointer-events-none"></div>
+          
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-6">
+            <!-- Logotipo de Prevención Industrial (Usa el Logotipo Oficial provisto) -->
+            <div class="w-14 h-14 rounded-xl overflow-hidden border border-amber-500/30 shadow-md flex items-center justify-center bg-gray-100 dark:bg-gray-800 shrink-0">
+              <img src="image_261e82.png" alt="Logotipo Prevención Galileo" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <span class="text-xs font-bold text-amber-500 tracking-wider uppercase">Portal de Prevención de Riesgos</span>
+              <h2 class="text-2xl font-extrabold text-gray-900 dark:text-white">Bienvenido al Sistema de Gestión de EPP</h2>
+            </div>
+          </div>
+
+          <!-- Misión Oficial del Sistema -->
+          <div class="bg-amber-500/5 dark:bg-amber-500/10 border-l-4 border-amber-500 p-4 rounded-r-xl mb-6">
+            <h3 class="text-sm font-bold text-amber-800 dark:text-amber-400 uppercase tracking-wider mb-1">Misión de Prevención</h3>
+            <p class="text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+              "Garantizar la integridad física y mental de cada uno de los colaboradores de la planta industrial mediante la implementación estricta de protocolos de seguridad, el uso riguroso de Equipos de Protección Personal (EPP) y el reporte inmediato de condiciones de riesgo para lograr una tasa de cero incidentes laborales."
+            </p>
+          </div>
+
+          <!-- Web Speech API: Botón para leer formulario -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 bg-gray-50 dark:bg-gray-800/50 p-4 rounded-xl border border-gray-100 dark:border-gray-800">
+            <div class="flex items-center space-x-3">
+              <span class="relative flex h-3 w-3">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-amber-500"></span>
+              </span>
+              <p class="text-xs text-gray-600 dark:text-gray-400 font-medium">Asistencia auditiva del formulario disponible</p>
+            </div>
+            
+            <button id="speechBtn" class="flex items-center justify-center space-x-2 px-5 py-2.5 bg-amber-500 hover:bg-amber-600 active:scale-95 text-black font-bold text-sm rounded-xl shadow-md shadow-amber-500/10 transition-all duration-200 focus:outline-none">
+              <svg id="speechPlayIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+              </svg>
+              <svg id="speechStopIcon" class="w-4 h-4 hidden animate-pulse" fill="currentColor" viewBox="0 0 24 24">
+                <rect x="6" y="6" width="12" height="12" rx="1.5"/>
+              </svg>
+              <span id="speechText">Escuchar Guía de Seguridad</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- ==================== SECCIÓN 2: TIENDA / CATÁLOGO DE EPP ==================== -->
+        <section class="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 transition-colors duration-300">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <span class="text-xs font-bold text-emerald-500 tracking-wider uppercase">Equipamiento Vital</span>
+              <h2 class="text-xl font-bold text-gray-900 dark:text-white">Tienda de Suministro de EPP</h2>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 font-semibold border border-emerald-200 dark:border-emerald-900">
+              Inventario en Planta
+            </span>
+          </div>
+          <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">Solicite el reemplazo de su equipo desgastado. Su uso es obligatorio en todas las áreas operacionales de la refinería y canteras.</p>
+
+          <!-- Grid de Productos de EPP -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            
+            <!-- Item 1: Casco -->
+            <div class="group border border-gray-100 dark:border-gray-800 rounded-xl p-4 flex items-center space-x-4 hover:border-amber-500/50 dark:hover:border-amber-500/50 hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-all duration-300">
+              <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                🪖
+              </div>
+              <div class="flex-grow">
+                <h4 class="font-bold text-sm text-gray-900 dark:text-white">Casco de Alta Resistencia</h4>
+                <p class="text-xs text-gray-500 dark:text-gray-400">Protección clase E dielectric</p>
+                <div class="flex items-center justify-between mt-2">
+                  <span class="text-xs text-amber-600 dark:text-amber-400 font-bold">Requerido</span>
+                  <button onclick="requestPPE('Casco de Seguridad')" class="text-[11px] px-2.5 py-1 bg-gray-100 dark:bg-gray-800 dark:hover:bg-amber-500 hover:bg-amber-500 hover:text-black dark:hover:text-black font-semibold rounded-lg transition-colors">Solicitar</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 2: Lentes -->
+            <div class="group border border-gray-100 dark:border-gray-800 rounded-xl p-4 flex items-center space-x-4 hover:border-amber-500/50 dark:hover:border-amber-500/50 hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-all duration-300">
+              <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                🥽
+              </div>
+              <div class="flex-grow">
+                <h4 class="font-bold text-sm text-gray-900 dark:text-white">Lentes Anti-impacto</h4>
+                <p class="text-xs text-gray-500 dark:text-gray-400">Protección UV y anti-empañante</p>
+                <div class="flex items-center justify-between mt-2">
+                  <span class="text-xs text-amber-600 dark:text-amber-400 font-bold">Requerido</span>
+                  <button onclick="requestPPE('Lentes Anti-impacto')" class="text-[11px] px-2.5 py-1 bg-gray-100 dark:bg-gray-800 dark:hover:bg-amber-500 hover:bg-amber-500 hover:text-black dark:hover:text-black font-semibold rounded-lg transition-colors">Solicitar</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 3: Guantes -->
+            <div class="group border border-gray-100 dark:border-gray-800 rounded-xl p-4 flex items-center space-x-4 hover:border-amber-500/50 dark:hover:border-amber-500/50 hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-all duration-300">
+              <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                🧤
+              </div>
+              <div class="flex-grow">
+                <h4 class="font-bold text-sm text-gray-900 dark:text-white">Guantes de Nitrilo Reforzados</h4>
+                <p class="text-xs text-gray-500 dark:text-gray-400">Protección química y de corte</p>
+                <div class="flex items-center justify-between mt-2">
+                  <span class="text-xs text-amber-600 dark:text-amber-400 font-bold">Requerido</span>
+                  <button onclick="requestPPE('Guantes de Nitrilo')" class="text-[11px] px-2.5 py-1 bg-gray-100 dark:bg-gray-800 dark:hover:bg-amber-500 hover:bg-amber-500 hover:text-black dark:hover:text-black font-semibold rounded-lg transition-colors">Solicitar</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 4: Arnés -->
+            <div class="group border border-gray-100 dark:border-gray-800 rounded-xl p-4 flex items-center space-x-4 hover:border-amber-500/50 dark:hover:border-amber-500/50 hover:bg-gray-50 dark:hover:bg-gray-800/30 transition-all duration-300">
+              <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                🦺
+              </div>
+              <div class="flex-grow">
+                <h4 class="font-bold text-sm text-gray-900 dark:text-white">Chaleco de Alta Visibilidad</h4>
+                <p class="text-xs text-gray-500 dark:text-gray-400">Reflectivo con bolsillos utilitarios</p>
+                <div class="flex items-center justify-between mt-2">
+                  <span class="text-xs text-amber-600 dark:text-amber-400 font-bold">Requerido</span>
+                  <button onclick="requestPPE('Chaleco Reflectivo')" class="text-[11px] px-2.5 py-1 bg-gray-100 dark:bg-gray-800 dark:hover:bg-amber-500 hover:bg-amber-500 hover:text-black dark:hover:text-black font-semibold rounded-lg transition-colors">Solicitar</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+
+      <!-- COLUMNA DERECHA: FORMULARIO, GEOLOCALIZACIÓN Y CANVAS (5 Columnas en escritorio) -->
+      <div class="lg:col-span-5 space-y-8">
+        
+        <!-- ==================== SECCIÓN 3: FORMULARIO E INCIDENTES + GEOLOCALIZACIÓN ==================== -->
+        <section class="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 transition-colors duration-300">
+          <div class="flex items-center space-x-3 mb-6">
+            <div class="p-2 rounded-xl bg-red-500/10 dark:bg-red-500/20 text-red-500">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-red-500 tracking-wider uppercase">Fórmula Oficial de Mitigación</span>
+              <h2 class="text-xl font-bold text-gray-900 dark:text-white">Reporte de Incidente</h2>
+            </div>
+          </div>
+
+          <!-- Formulario de Incidentes -->
+          <form id="incidentForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+            
+            <!-- Campo de Área de Planta -->
+            <div>
+              <label for="area" class="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">Área del Incidente <span class="text-red-500">*</span></label>
+              <select id="area" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-colors">
+                <option value="">Seleccione el área de planta...</option>
+                <option value="Área de Producción 01">Área de Producción 01</option>
+                <option value="Almacén de Químicos">Almacén de Químicos</option>
+                <option value="Laboratorio y Control de Calidad">Laboratorio y Control de Calidad</option>
+                <option value="Mantenimiento y Calderas">Mantenimiento y Calderas</option>
+                <option value="Zona de Carga y Descarga">Zona de Carga y Descarga</option>
+              </select>
+            </div>
+
+            <!-- Campo de Nivel de Riesgo -->
+            <div>
+              <label for="riskLevel" class="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">Nivel de Riesgo Percibido <span class="text-red-500">*</span></label>
+              <div class="grid grid-cols-3 gap-2">
+                <label class="cursor-pointer">
+                  <input type="radio" name="riskLevel" value="Bajo" class="peer sr-only">
+                  <div class="text-center p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-xs font-bold bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 peer-checked:bg-emerald-500 peer-checked:text-black peer-checked:border-emerald-500 transition-all">Bajo</div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="riskLevel" value="Medio" class="peer sr-only">
+                  <div class="text-center p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-xs font-bold bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 peer-checked:bg-amber-500 peer-checked:text-black peer-checked:border-amber-500 transition-all">Medio</div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="riskLevel" value="Alto/Crítico" class="peer sr-only">
+                  <div class="text-center p-2.5 rounded-xl border border-gray-200 dark:border-gray-700 text-xs font-bold bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 peer-checked:bg-red-500 peer-checked:text-white peer-checked:border-red-500 transition-all">Alto / Crítico</div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Descripción detallada -->
+            <div>
+              <label for="description" class="block text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider mb-2">Descripción del Suceso / Condición Insegura <span class="text-red-500">*</span></label>
+              <textarea id="description" rows="3" class="w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-amber-500 focus:border-amber-500 transition-colors" placeholder="Describa el derrame, falla de máquina o falta de EPP detectado..."></textarea>
+            </div>
+
+            <!-- ==================== SUBSECCIÓN: GEOLOCALIZACIÓN INTERNA ==================== -->
+            <div class="bg-gray-50 dark:bg-gray-800/40 border border-gray-200 dark:border-gray-800 rounded-xl p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">Geolocalización en Planta</span>
+                <span id="geoStatusBadge" class="text-[10px] px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-medium">Requerido</span>
+              </div>
+              <p class="text-xs text-gray-500 dark:text-gray-400">Capture la ubicación geográfica de la planta para facilitar el despliegue del equipo de respuesta de seguridad industrial.</p>
+              
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <button type="button" onclick="captureLocation()" class="flex items-center justify-center space-x-2 px-4 py-2.5 bg-gray-800 hover:bg-gray-700 text-white dark:bg-white dark:hover:bg-gray-200 dark:text-black font-bold text-xs rounded-lg transition-all focus:outline-none">
+                  <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  </svg>
+                  <span>Obtener Coordenadas</span>
+                </button>
+                
+                <!-- Campos de coordenadas visibles -->
+                <div class="grid grid-cols-2 gap-2 flex-grow">
+                  <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 px-3 py-1.5 rounded-lg text-center">
+                    <span class="block text-[9px] text-gray-400 dark:text-gray-500 font-bold uppercase">Latitud</span>
+                    <span id="latDisplay" class="text-xs font-bold text-gray-800 dark:text-gray-200 mono-font">--</span>
+                  </div>
+                  <div class="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 px-3 py-1.5 rounded-lg text-center">
+                    <span class="block text-[9px] text-gray-400 dark:text-gray-500 font-bold uppercase">Longitud</span>
+                    <span id="lonDisplay" class="text-xs font-bold text-gray-800 dark:text-gray-200 mono-font">--</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Botón de Envío del Formulario -->
+            <button type="submit" class="w-full py-3.5 bg-amber-500 hover:bg-amber-600 active:scale-[0.99] text-black font-extrabold rounded-xl shadow-lg shadow-amber-500/10 transition-all duration-200 tracking-wider text-sm flex items-center justify-center space-x-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+              </svg>
+              <span>ENVIAR REPORTAR INCIDENTE</span>
+            </button>
+            
+          </form>
+        </section>
+
+        <!-- ==================== SECCIÓN 4: CANVAS DE AUTORÍA (Dinámico "ESTEBAN") ==================== -->
+        <section class="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 transition-colors duration-300">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <span class="text-xs font-bold text-amber-500 tracking-wider uppercase">Firma Digital y Autoría</span>
+              <h2 class="text-xl font-bold text-gray-900 dark:text-white">Lienzo Dinámico de Autoría</h2>
+            </div>
+            <div class="w-3 h-3 rounded-full bg-amber-500 animate-ping"></div>
+          </div>
+          <p class="text-xs text-gray-600 dark:text-gray-400 mb-4">Detección interactiva de cursor sobre el Canvas. El nombre se renderiza dinámicamente con partículas reactivas al tacto o cursor.</p>
+
+          <div class="relative bg-gray-950 rounded-xl overflow-hidden shadow-inner border border-gray-800">
+            <!-- Elemento Canvas requerido -->
+            <canvas id="autorCanvas" class="w-full h-40 block cursor-crosshair"></canvas>
+            
+            <div class="absolute bottom-2 right-2 bg-black/70 backdrop-blur px-2.5 py-1 rounded text-[10px] text-amber-500 font-bold mono-font border border-amber-500/30">
+              Interactive HTML5 Canvas
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </div>
+
+    <!-- ==================== SECCIÓN 5: ENLACES INTERACTIVOS Y AUTORÍA ADICIONAL ==================== -->
+    <section class="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-gray-800 transition-colors duration-300">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-bold text-amber-500 tracking-wider uppercase">Enlaces Institucionales y Redes Sociales</span>
+          <h2 class="text-xl font-bold text-gray-900 dark:text-white">Ecosistema Web e Integración Universitaria</h2>
+        </div>
+        
+        <!-- Logotipo de la Universidad Galileo (Directamente referenciado de la imagen adjunta) -->
+        <div class="flex items-center space-x-3 bg-gray-50 dark:bg-gray-800/50 p-2.5 rounded-xl border border-gray-100 dark:border-gray-800">
+          <img src="image_261e82.png" alt="Logotipo Oficial Universidad Galileo" class="w-10 h-10 rounded-full object-cover border-2 border-amber-500 shadow-sm" onerror="this.src='https://via.placeholder.com/150'">
+          <div>
+            <h4 class="text-xs font-bold text-gray-900 dark:text-white leading-none">Universidad Galileo</h4>
+            <p class="text-[10px] text-gray-500 font-medium">Guatemala</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid de Enlaces requeridos con Efectos Hover avanzados -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        
+        <!-- Enlace 1: Wix Slime Shake -->
+        <a href="https://25013487.wixsite.com/slime-shake" target="_blank" rel="noopener noreferrer" 
+           class="group p-5 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/20 hover:border-amber-500 dark:hover:border-amber-500 hover:bg-white dark:hover:bg-gray-800 transition-all duration-300 transform hover:-translate-y-1">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-2xl">🥤</span>
+            <span class="text-xs font-semibold text-gray-400 group-hover:text-amber-500 transition-colors">Visitar →</span>
+          </div>
+          <h3 class="font-bold text-sm text-gray-900 dark:text-white mb-1 group-hover:text-amber-500 transition-colors">Slime Shake Wix</h3>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Portal Wix del estudiante 25013487 para proyectos experimentales.</p>
+        </a>
+
+        <!-- Enlace 2: Video Promocional en Youtube -->
+        <a href="https://youtube.com/?themeRefresh=1" target="_blank" rel="noopener noreferrer" 
+           class="group p-5 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/20 hover:border-amber-500 dark:hover:border-amber-500 hover:bg-white dark:hover:bg-gray-800 transition-all duration-300 transform hover:-translate-y-1">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-2xl">🎬</span>
+            <span class="text-xs font-semibold text-gray-400 group-hover:text-amber-500 transition-colors">Ver Video →</span>
+          </div>
+          <h3 class="font-bold text-sm text-gray-900 dark:text-white mb-1 group-hover:text-amber-500 transition-colors">Video Promocional</h3>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Video oficial de la campaña de prevención de accidentes en planta.</p>
+        </a>
+
+        <!-- Enlace 3: Instagram -->
+        <a href="https://www.instagram.com/?hl=es" target="_blank" rel="noopener noreferrer" 
+           class="group p-5 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/20 hover:border-amber-500 dark:hover:border-amber-500 hover:bg-white dark:hover:bg-gray-800 transition-all duration-300 transform hover:-translate-y-1">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-2xl">📸</span>
+            <span class="text-xs font-semibold text-gray-400 group-hover:text-amber-500 transition-colors">Seguir →</span>
+          </div>
+          <h3 class="font-bold text-sm text-gray-900 dark:text-white mb-1 group-hover:text-amber-500 transition-colors">Canal de Instagram</h3>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Consejos de seguridad rápidos y actualizaciones diarias en planta.</p>
+        </a>
+
+        <!-- Enlace 4: Universidad Galileo -->
+        <a href="https://www.galileo.edu/" target="_blank" rel="noopener noreferrer" 
+           class="group p-5 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/20 hover:border-amber-500 dark:hover:border-amber-500 hover:bg-white dark:hover:bg-gray-800 transition-all duration-300 transform hover:-translate-y-1">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-2xl">🏛️</span>
+            <span class="text-xs font-semibold text-gray-400 group-hover:text-amber-500 transition-colors">Sitio Web →</span>
+          </div>
+          <h3 class="font-bold text-sm text-gray-900 dark:text-white mb-1 group-hover:text-amber-500 transition-colors">Universidad Galileo</h3>
+          <p class="text-xs text-gray-500 dark:text-gray-400">Acceso directo a la página web oficial de la casa de estudios.</p>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== BANNER DE SECCIÓN DE SALIDA ==================== -->
+  <div class="h-1.5 industrial-stripes"></div>
+
+  <!-- ==================== FOOTER (SALIDA) ==================== -->
+  <footer class="bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 border-t border-gray-200 dark:border-gray-800 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        
+        <div class="text-center md:text-left">
+          <div class="text-sm font-bold text-gray-900 dark:text-white mb-1">
+            Evaluación Final: <span class="text-amber-500">examenC_25013487</span>
+          </div>
+          <p class="text-xs">Universidad Galileo - Ingeniería en Sistemas y Desarrollo Web de Guatemala.</p>
+        </div>
+
+        <div class="flex items-center space-x-3">
+          <span class="text-xs bg-gray-100 dark:bg-gray-800 px-3 py-1.5 rounded-lg border border-gray-200 dark:border-gray-700 font-semibold text-gray-700 dark:text-gray-300">
+            Autor: ESTEBAN
+          </span>
+          <span class="text-xs bg-amber-500 text-black font-extrabold px-3 py-1.5 rounded-lg shadow-sm">
+            CICLO 2026
+          </span>
+        </div>
+
+      </div>
+      
+      <hr class="my-6 border-gray-200 dark:border-gray-800">
+      
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-gray-400">
+        <p>&copy; 2026 examenC_25013487. Desarrollado con HTML5, CSS3, JavaScript Avanzado y Gemini Inteligencia Artificial.</p>
+        <p class="mono-font uppercase tracking-widest text-amber-500">Zero Harm - Seguridad Ante Todo</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ==================== MODALES PERSONALIZADOS (Evitando browser alert()) ==================== -->
+  
+  <!-- Modal 1: Alerta de Reporte de Incidentes -->
+  <div id="alertModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden animate-fade-in">
+    <div class="w-full max-w-md bg-white dark:bg-gray-900 rounded-2xl border-2 border-amber-500 overflow-hidden shadow-2xl transform transition-all duration-300 scale-95">
+      
+      <div class="industrial-stripes h-4"></div>
+      
+      <div class="p-6 text-center">
+        <!-- Icono de Éxito -->
+        <div class="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-500 flex items-center justify-center mx-auto mb-4 border border-emerald-500/20">
+          <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+
+        <h3 class="text-xl font-black text-gray-900 dark:text-white mb-2">¡REPORTE DE INCIDENTE ENVIADO!</h3>
+        <p class="text-xs text-amber-600 dark:text-amber-400 font-bold tracking-widest uppercase mb-4">Mesa de Control de Riesgos Activa</p>
+
+        <!-- Información estructurada del incidente -->
+        <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-xl text-left space-y-2 mb-6 text-sm border border-gray-100 dark:border-gray-700">
+          <div><span class="font-bold text-gray-400 text-xs uppercase block">Área de Planta:</span> <span id="modalArea" class="text-gray-900 dark:text-white font-semibold">--</span></div>
+          <div><span class="font-bold text-gray-400 text-xs uppercase block">Nivel de Riesgo:</span> <span id="modalRisk" class="px-2 py-0.5 rounded text-xs font-extrabold">--</span></div>
+          <div><span class="font-bold text-gray-400 text-xs uppercase block">Coordenadas de Planta:</span> <span id="modalCoords" class="text-gray-900 dark:text-white font-mono text-xs">--</span></div>
+          <div><span class="font-bold text-gray-400 text-xs uppercase block">Descripción del riesgo:</span> <p id="modalDesc" class="text-gray-600 dark:text-gray-300 text-xs mt-1 leading-relaxed italic">--</p></div>
+        </div>
+
+        <button onclick="closeModal('alertModal')" class="w-full py-3 bg-amber-500 hover:bg-amber-600 active:scale-95 text-black font-extrabold rounded-xl transition-all">
+          ENTENDIDO Y REGISTRADO
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Solicitud de EPP en Tienda -->
+  <div id="ppeModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm hidden">
+    <div class="w-full max-w-sm bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 overflow-hidden shadow-2xl transform transition-all duration-300">
+      <div class="p-6 text-center">
+        <div class="w-16 h-16 rounded-full bg-amber-100 dark:bg-amber-950/50 text-amber-500 flex items-center justify-center mx-auto mb-4">
+          📦
+        </div>
+        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Solicitud de Equipo de Suministro</h3>
+        <p class="text-sm text-gray-600 dark:text-gray-400 mb-6">
+          Se ha generado la orden de requisición para: <br>
+          <span id="requestedItem" class="font-bold text-amber-500 text-base"></span>
+        </p>
+        <button onclick="closeModal('ppeModal')" class="w-full py-2.5 bg-gray-900 hover:bg-gray-800 text-white dark:bg-white dark:hover:bg-gray-100 dark:text-black font-bold rounded-xl transition-all">
+          Cerrar Pedido
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==================== CÓDIGO JAVASCRIPT DE FUNCIONALIDADES ==================== -->
+  <script>
+    // --- ESTADO GENERAL ---
+    let coordinates = { lat: null, lon: null };
+    let speechSynth = window.speechSynthesis;
+    let speechUtterance = null;
+
+    // --- CONMUTADOR DE TEMA (CLARO/OSCURO) ---
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const themeSunIcon = document.getElementById('themeSunIcon');
+    const themeMoonIcon = document.getElementById('themeMoonIcon');
+
+    // Inicializar Tema preferido
+    if (localStorage.getItem('theme') === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+      document.documentElement.classList.remove('dark');
+      themeSunIcon.classList.add('hidden');
+      themeMoonIcon.classList.remove('hidden');
+    } else {
+      document.documentElement.classList.add('dark');
+      themeSunIcon.classList.remove('hidden');
+      themeMoonIcon.classList.add('hidden');
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      if (document.documentElement.classList.contains('dark')) {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+        themeSunIcon.classList.add('hidden');
+        themeMoonIcon.classList.remove('hidden');
+      } else {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+        themeSunIcon.classList.remove('hidden');
+        themeMoonIcon.classList.add('hidden');
+      }
+    });
+
+
+    // --- WEB SPEECH API (Lectura en Voz Alta) ---
+    const speechBtn = document.getElementById('speechBtn');
+    const speechPlayIcon = document.getElementById('speechPlayIcon');
+    const speechStopIcon = document.getElementById('speechStopIcon');
+    const speechText = document.getElementById('speechText');
+
+    speechBtn.addEventListener('click', () => {
+      if (speechSynth.speaking) {
+        speechSynth.cancel();
+        resetSpeechUI();
+        return;
+      }
+
+      // Obtener los datos actuales del formulario para leerlos de manera dinámica
+      const areaEl = document.getElementById('area');
+      const areaTxt = areaEl.options[areaEl.selectedIndex]?.text || "No seleccionada";
+      
+      const riskEl = document.querySelector('input[name="riskLevel"]:checked');
+      const riskTxt = riskEl ? riskEl.value : "No especificado";
+
+      const textToSpeak = `
+        Atención personal de la Universidad Galileo. 
+        Formulario de Gestión de Seguridad Industrial del alumno Esteban.
+        Instrucciones de llenado del reporte de incidentes:
+        Primero, defina el área afectada en planta. Actualmente tiene seleccionada el área: ${areaTxt}.
+        Segundo, determine el nivel de riesgo percibido. Su valor seleccionado es: ${riskTxt}.
+        Tercero, describa detalladamente la anomalía o el estado del Equipo de Protección Personal.
+        Y por último, recuerde presionar el botón de geolocalización para registrar las coordenadas de mitigación en planta. 
+        Su seguridad es nuestra prioridad número uno.
+      `;
+
+      speechUtterance = new SpeechSynthesisUtterance(textToSpeak);
+      speechUtterance.lang = 'es-ES';
+      speechUtterance.rate = 1.0;
+      speechUtterance.pitch = 1.0;
+
+      speechUtterance.onstart = () => {
+        speechPlayIcon.classList.add('hidden');
+        speechStopIcon.classList.remove('hidden');
+        speechText.innerText = 'Detener Lectura de Guía';
+      };
+
+      speechUtterance.onend = () => {
+        resetSpeechUI();
+      };
+
+      speechUtterance.onerror = () => {
+        resetSpeechUI();
+      };
+
+      speechSynth.speak(speechUtterance);
+    });
+
+    function resetSpeechUI() {
+      speechPlayIcon.classList.remove('hidden');
+      speechStopIcon.classList.add('hidden');
+      speechText.innerText = 'Escuchar Guía de Seguridad';
+    }
+
+
+    // --- GEOLOCALIZACIÓN API ---
+    function captureLocation() {
+      const geoStatusBadge = document.getElementById('geoStatusBadge');
+      const latDisplay = document.getElementById('latDisplay');
+      const lonDisplay = document.getElementById('lonDisplay');
+
+      geoStatusBadge.innerText = 'Buscando...';
+      geoStatusBadge.className = 'text-[10px] px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold animate-pulse';
+
+      if (!navigator.geolocation) {
+        showMockLocation("Geolocalización no soportada");
+        return;
+      }
+
+      // Obtener posición actual del usuario
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          coordinates.lat = position.coords.latitude.toFixed(6);
+          coordinates.lon = position.coords.longitude.toFixed(6);
+          
+          latDisplay.innerText = coordinates.lat;
+          lonDisplay.innerText = coordinates.lon;
+
+          geoStatusBadge.innerText = 'Fijada (Exacta)';
+          geoStatusBadge.className = 'text-[10px] px-2 py-0.5 rounded bg-emerald-500 text-white font-bold';
+        },
+        (error) => {
+          // En caso de denegación de permisos o error en el iframe, simulamos coordenadas de la Universidad Galileo
+          showMockLocation("Planta Simulada (Galileo)");
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
+    function showMockLocation(statusText) {
+      const geoStatusBadge = document.getElementById('geoStatusBadge');
+      const latDisplay = document.getElementById('latDisplay');
+      const lonDisplay = document.getElementById('lonDisplay');
+
+      // Coordenadas simuladas de la Universidad Galileo, Guatemala (14.6111, -90.5063)
+      coordinates.lat = "14.611100";
+      coordinates.lon = "-90.506300";
+
+      latDisplay.innerText = coordinates.lat;
+      lonDisplay.innerText = coordinates.lon;
+
+      geoStatusBadge.innerText = statusText;
+      geoStatusBadge.className = 'text-[10px] px-2 py-0.5 rounded bg-amber-500 text-black font-extrabold';
+    }
+
+
+    // --- VALIDACIÓN DE FORMULARIO E INCIDENTES ---
+    function handleFormSubmit(event) {
+      event.preventDefault();
+
+      const area = document.getElementById('area').value;
+      const riskLevelEl = document.querySelector('input[name="riskLevel"]:checked');
+      const description = document.getElementById('description').value;
+
+      // Validación robusta de campos vacíos
+      if (!area || !riskLevelEl || !description.trim()) {
+        // En lugar de alert(), mostramos un diálogo personalizado en el HTML de error de validación
+        showCustomValidationError();
+        return;
+      }
+
+      const riskLevel = riskLevelEl.value;
+      const coordsString = (coordinates.lat && coordinates.lon) 
+        ? `${coordinates.lat}, ${coordinates.lon}` 
+        : 'Ubicación de planta no fijada (Utilizando coordenadas de respaldo)';
+
+      // Rellenar información del modal de alerta
+      document.getElementById('modalArea').innerText = area;
+      
+      const riskBadge = document.getElementById('modalRisk');
+      riskBadge.innerText = riskLevel;
+      if (riskLevel === 'Bajo') {
+        riskBadge.className = 'px-2.5 py-0.5 rounded text-xs font-extrabold bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-400';
+      } else if (riskLevel === 'Medio') {
+        riskBadge.className = 'px-2.5 py-0.5 rounded text-xs font-extrabold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-400';
+      } else {
+        riskBadge.className = 'px-2.5 py-0.5 rounded text-xs font-extrabold bg-red-100 dark:bg-red-950 text-red-800 dark:text-red-400';
+      }
+
+      document.getElementById('modalCoords').innerText = coordsString;
+      document.getElementById('modalDesc').innerText = `"${description}"`;
+
+      // Mostrar modal de éxito
+      openModal('alertModal');
+      
+      // Reiniciar formulario
+      document.getElementById('incidentForm').reset();
+      coordinates = { lat: null, lon: null };
+      document.getElementById('latDisplay').innerText = '--';
+      document.getElementById('lonDisplay').innerText = '--';
+      document.getElementById('geoStatusBadge').innerText = 'Requerido';
+      document.getElementById('geoStatusBadge').className = 'text-[10px] px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 font-medium';
+    }
+
+    function showCustomValidationError() {
+      // Inyección dinámica de un banner temporal de error de validación para evitar alert() nativo
+      const errorBanner = document.createElement('div');
+      errorBanner.className = 'fixed top-20 left-1/2 transform -translate-x-1/2 z-50 bg-red-600 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-2xl flex items-center space-x-2 border-2 border-white/25 animate-bounce';
+      errorBanner.innerHTML = `
+        <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+        </svg>
+        <span>Error: Todos los campos del formulario con asterisco (*) son obligatorios.</span>
+      `;
+      document.body.appendChild(errorBanner);
+      
+      setTimeout(() => {
+        errorBanner.remove();
+      }, 4000);
+    }
+
+
+    // --- CONTROL DE TIENDA EPP ---
+    function requestPPE(itemName) {
+      document.getElementById('requestedItem').innerText = itemName;
+      openModal('ppeModal');
+    }
+
+
+    // --- MANEJO DE MODALES ---
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.remove('hidden');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    }
+
+
+    // --- CANVAS: RENDERIZACIÓN DINÁMICA DE "ESTEBAN" ---
+    const canvas = document.getElementById('autorCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    // Adaptar Canvas a resolución de contenedor de forma responsiva
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * window.devicePixelRatio;
+      canvas.height = rect.height * window.devicePixelRatio;
+      ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+    }
+    
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      drawInteractiveName();
+    });
+
+    // Parámetros de interacción con cursor
+    let mouse = { x: null, y: null };
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    });
+
+    canvas.addEventListener('mouseleave', () => {
+      mouse.x = null;
+      mouse.y = null;
+    });
+
+    // Soporte táctil responsivo para canvas
+    canvas.addEventListener('touchmove', (e) => {
+      if (e.touches.length > 0) {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = e.touches[0].clientX - rect.left;
+        mouse.y = e.touches[0].fadeInTop;
+      }
+    });
+
+    canvas.addEventListener('touchend', () => {
+      mouse.x = null;
+      mouse.y = null;
+    });
+
+    let animationFrameId;
+    let textParticles = [];
+
+    // Clase para representar partículas del nombre ESTEBAN
+    class Particle {
+      constructor(x, y, destX, destY) {
+        this.x = x;
+        this.y = y;
+        this.destX = destX;
+        this.destY = destY;
+        this.size = Math.random() * 2 + 1.5;
+        this.vx = 0;
+        this.vy = 0;
+        this.acc = 0.08;
+        this.friction = 0.85;
+        this.color = `hsl(${Math.random() * 30 + 35}, 100%, 50%)`; // Tonalidades amarillas/ámbar
+      }
+
+      draw() {
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      update() {
+        // Atracción hacia la posición destino
+        let dx = this.destX - this.x;
+        let dy = this.destY - this.y;
+        this.vx += dx * this.acc;
+        this.vy += dy * this.acc;
+        
+        this.vx *= this.friction;
+        this.vy *= this.friction;
+
+        this.x += this.vx;
+        this.y += this.vy;
+
+        // Repulsión del mouse / cursor táctil
+        if (mouse.x !== null && mouse.y !== null) {
+          let mDx = mouse.x - this.x;
+          let mDy = mouse.y - this.y;
+          let distance = Math.sqrt(mDx * mDx + mDy * mDy);
+          if (distance < 45) {
+            let force = (45 - distance) / 45;
+            let angle = Math.atan2(mDy, mDx);
+            this.vx -= Math.cos(angle) * force * 5;
+            this.vy -= Math.sin(angle) * force * 5;
+          }
+        }
+      }
+    }
+
+    function initParticles() {
+      textParticles = [];
+      const rect = canvas.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+
+      // Dibujar texto temporal en buffer para extraer coordenadas
+      const tempCanvas = document.createElement('canvas');
+      const tempCtx = tempCanvas.getContext('2d');
+      tempCanvas.width = w;
+      tempCanvas.height = h;
+
+      tempCtx.fillStyle = 'white';
+      tempCtx.font = 'bold 36px Outfit, sans-serif';
+      tempCtx.textBaseline = 'middle';
+      tempCtx.textAlign = 'center';
+      tempCtx.fillText('ESTEBAN', w / 2, h / 2);
+
+      const imgData = tempCtx.getImageData(0, 0, w, h);
+      
+      // Analizar pixeles del texto para generar partículas
+      const step = 4; // Densidad de partículas
+      for (let y = 0; y < h; y += step) {
+        for (let x = 0; x < w; x += step) {
+          const index = (y * w + x) * 4;
+          if (imgData.data[index + 3] > 128) {
+            // Posición inicial aleatoria explotada
+            const startX = Math.random() * w;
+            const startY = Math.random() * h;
+            textParticles.push(new Particle(startX, startY, x, y));
+          }
+        }
+      }
+    }
+
+    function drawInteractiveName() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+
+      // Efecto rejilla industrial cibernética de fondo
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.04)';
+      ctx.lineWidth = 1;
+      const gridSize = 15;
+      for (let x = 0; x < rect.width; x += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, rect.height);
+        ctx.stroke();
+      }
+      for (let y = 0; y < rect.height; y += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(rect.width, y);
+        ctx.stroke();
+      }
+
+      // Dibujar resplandor si el mouse está activo
+      if (mouse.x !== null && mouse.y !== null) {
+        ctx.beginPath();
+        let gradient = ctx.createRadialGradient(mouse.x, mouse.y, 5, mouse.x, mouse.y, 45);
+        gradient.addColorStop(0, 'rgba(245, 158, 11, 0.15)');
+        gradient.addColorStop(1, 'transparent');
+        ctx.fillStyle = gradient;
+        ctx.arc(mouse.x, mouse.y, 45, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Actualizar y renderizar cada partícula
+      for (let i = 0; i < textParticles.length; i++) {
+        textParticles[i].update();
+        textParticles[i].draw();
+      }
+
+      animationFrameId = requestAnimationFrame(drawInteractiveName);
+    }
+
+    // Inicialización del Canvas al cargar la pantalla
+    window.onload = function() {
+      resizeCanvas();
+      initParticles();
+      drawInteractiveName();
+    };
+
+
+    // --- REGISTRO DEL SERVICE WORKER (Arquitectura PWA) ---
+    if ('serviceWorker' in navigator) {
+      // Creamos el archivo de Service Worker dinámicamente mediante un Blob para asegurar la arquitectura PWA de 1 solo archivo
+      const swCode = `
+        const CACHE_NAME = 'prevention-v1';
+        const ASSETS = [
+          '/',
+          'index.html',
+          'image_261e82.png'
+        ];
+
+        self.addEventListener('install', (e) => {
+          e.waitUntil(
+            caches.open(CACHE_NAME).then((cache) => {
+              return cache.addAll(ASSETS);
+            })
+          );
+        });
+
+        self.addEventListener('fetch', (e) => {
+          e.respondWith(
+            caches.match(e.request).then((cachedResponse) => {
+              return cachedResponse || fetch(e.request);
+            })
+          );
+        });
+      `;
+
+      const swBlob = new Blob([swCode], { type: 'application/javascript' });
+      const swUrl = URL.createObjectURL(swBlob);
+
+      navigator.serviceWorker.register(swUrl)
+        .then((reg) => {
+          console.log('PWA Service Worker registrado con éxito en modo inestable.', reg);
+          document.getElementById('pwaBadge').classList.remove('hidden');
+        })
+        .catch((err) => {
+          console.warn('Error registrando Service Worker autónomo:', err);
+        });
+    }
+
+  </script>
+</body>
+</html>
